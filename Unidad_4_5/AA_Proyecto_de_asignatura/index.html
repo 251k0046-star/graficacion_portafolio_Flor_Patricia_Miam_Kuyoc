@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio Interactivo Cutebot & micro:bit</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div class="ayuda-navegacion">
+    Exploración libre: usa W A S D o las flechas y arrastra con el ratón
+  </div>
+
+  <!-- Navegación rápida entre vistas -->
+  <div class="barra-vistas">
+    <button class="btn-vista activo" data-vista="bienvenida">Bienvenida</button>
+    <button class="btn-vista" data-vista="general">Vista General de Mesas</button>
+    <button class="btn-vista" data-vista="mesa1">Mesa 1: Ciudad Cutebot</button>
+    <button class="btn-vista" data-vista="mesa2">Mesa 2: Anatomía y Desarme</button>
+    <button class="btn-vista" data-vista="mesa3">Mesa 3: Estilo Cutebot</button>
+    <button id="btn-recorrido-guiado" class="btn-vista" type="button">
+      ▶ Recorrido guiado
+    </button>
+  </div>
+
+  <!-- Botones flotantes por mesa -->
+  <div class="botones-mesas-flotantes">
+    <button id="btn-menu-mesa1" class="btn-mesa-flotante" type="button">
+      Explorar
+    </button>
+    <button id="btn-menu-mesa2" class="btn-mesa-flotante" type="button">
+      Explorar
+    </button>
+    <button id="btn-menu-mesa3" class="btn-mesa-flotante" type="button">
+      Explorar
+    </button>
+  </div>
+
+  <!-- CONTROLES DE MESA 1 -->
+  <div class="panel-flotante panel-izquierdo panel-oculto">
+    <div class="encabezado-panel-m3 con-margen">
+      <h3>Control Cutebot (Mesa 1)</h3>
+      <button id="cerrar-panel-mesa1" class="btn-cerrar-m3"
+        type="button" aria-label="Cerrar menú">✕</button>
+    </div>
+
+    <div class="seccion-botones">
+      <span class="etiqueta-sec">Movimiento</span>
+      <div class="fila-botones">
+        <button id="btn-detener" class="btn-ctrl rojo">Detener</button>
+        <button id="btn-avanzar" class="btn-ctrl verde activo">Avanzar</button>
+      </div>
+    </div>
+
+    <div class="seccion-botones">
+      <span class="etiqueta-sec">Velocidad</span>
+      <div class="fila-botones">
+        <button id="btn-rapido" class="btn-ctrl naranja">Rápido</button>
+        <button id="btn-lento" class="btn-ctrl azul activo">Lento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROLES DE MESA 2 -->
+  <!-- Se elimina el botón Desarmar Cutebot del menú.
+       El armado y desarmado se realizará tocando el robot. -->
+  <div class="panel-flotante panel-derecho panel-oculto">
+    <div class="encabezado-panel-m3 con-margen">
+      <h3>Exhibición Interactiva (Mesa 2)</h3>
+      <button id="cerrar-panel-mesa2" class="btn-cerrar-m3"
+        type="button" aria-label="Cerrar menú">✕</button>
+    </div>
+
+    <div id="opciones-partes" class="opciones-partes">
+      <button id="btn-partes-microbit" class="btn-accion secundario">
+        Partes de la tarjeta micro:bit
+      </button>
+
+      <button id="btn-partes-cutebot" class="btn-accion secundario">
+        Partes del Cutebot
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTROLES DE MESA 3 -->
+  <div id="panel-mesa3" class="panel-flotante panel-mesa3 panel-oculto">
+    <div class="encabezado-panel-m3">
+      <h3>Estilo Cutebot (Mesa 3)</h3>
+      <button id="cerrar-panel-mesa3" class="btn-cerrar-m3"
+        type="button" aria-label="Cerrar menú">✕</button>
+    </div>
+
+    <div class="seccion-control-m3">
+      <div class="titulo-seccion-m3">COLOR DE LOS FAROS LED</div>
+
+      <div id="selector-color-faros-m3" class="grid-opciones-m3">
+        <button class="btn-opcion-m3 btn-faro-m3 activo"
+          data-color="#ff2020" type="button">
+          <span class="muestra-color" style="background:#ff2020"></span>
+          Rojo
+        </button>
+
+        <button class="btn-opcion-m3 btn-faro-m3"
+          data-color="#ffd60a" type="button">
+          <span class="muestra-color" style="background:#ffd60a"></span>
+          Amarillo
+        </button>
+
+        <button class="btn-opcion-m3 btn-faro-m3"
+          data-color="#22ff55" type="button">
+          <span class="muestra-color" style="background:#22ff55"></span>
+          Verde
+        </button>
+
+        <button class="btn-opcion-m3 btn-faro-m3"
+          data-color="#14e8ff" type="button">
+          <span class="muestra-color" style="background:#14e8ff"></span>
+          Cian
+        </button>
+
+        <button class="btn-opcion-m3 btn-faro-m3"
+          data-color="#2f6bff" type="button">
+          <span class="muestra-color" style="background:#2f6bff"></span>
+          Azul
+        </button>
+
+        <button class="btn-opcion-m3 btn-faro-m3"
+          data-color="#ff2bd6" type="button">
+          <span class="muestra-color" style="background:#ff2bd6"></span>
+          Magenta
+        </button>
+      </div>
+    </div>
+
+    <div class="seccion-control-m3">
+      <div class="titulo-seccion-m3">
+        FIGURA EN LA MATRIZ DEL micro:bit
+      </div>
+
+      <div id="selector-forma-microbit-m3" class="grid-opciones-m3">
+        <button class="btn-opcion-m3 btn-forma-m3 activo"
+          data-forma="feliz" type="button">
+          🙂 Carita feliz
+        </button>
+
+        <button class="btn-opcion-m3 btn-forma-m3"
+          data-forma="triste" type="button">
+          😢 Carita triste
+        </button>
+
+        <button class="btn-opcion-m3 btn-forma-m3"
+          data-forma="corazon" type="button">
+          ❤️ Corazón
+        </button>
+
+        <button class="btn-opcion-m3 btn-forma-m3"
+          data-forma="fantasma" type="button">
+          👻 Fantasmita
+        </button>
+
+        <button class="btn-opcion-m3 btn-forma-m3"
+          data-forma="calavera" type="button">
+          💀 Calavera
+        </button>
+
+        <button class="btn-opcion-m3 btn-forma-m3"
+          data-forma="amor" type="button">
+          🤟 Seña de amor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INTERACTIVO DE PARTES -->
+  <div id="modal-partes" class="modal-oculto">
+    <div class="modal-contenido">
+
+      <div class="modal-encabezado">
+        <h2 id="modal-titulo">Partes Interactivas</h2>
+        <p class="modal-subtitulo">
+          Haz clic en cualquier punto numerado sobre las imágenes
+          para ver qué es cada componente.
+        </p>
+      </div>
+
+      <!-- Imágenes con puntos interactivos -->
+      <div class="contenedor-imagenes">
+
+        <div class="tarjeta-imagen">
+          <h4 id="titulo-img-1">Vista Frontal</h4>
+          <div class="envoltorio-imagen" id="contenedor-img-1">
+            <img id="img-vista-1" src="" alt="Vista 1" />
+            <div id="hotspots-1" class="capa-hotspots"></div>
+          </div>
+        </div>
+
+        <div class="tarjeta-imagen">
+          <h4 id="titulo-img-2">Vista Trasera</h4>
+          <div class="envoltorio-imagen" id="contenedor-img-2">
+            <img id="img-vista-2" src="" alt="Vista 2" />
+            <div id="hotspots-2" class="capa-hotspots"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Explicación del componente -->
+      <div class="caja-explicacion" id="caja-explicacion">
+        <span class="badge-pieza" id="info-numero">Info</span>
+        <div>
+          <h3 id="info-titulo">Selecciona una parte</h3>
+          <p id="info-descripcion">
+            Da clic en cualquiera de los círculos azules
+            en las imágenes para conocer su función.
+          </p>
+        </div>
+      </div>
+
+      <!-- Botón para salir -->
+      <div class="modal-footer">
+        <button id="btn-salir-modal" class="btn-salir">
+          Salir y volver a la mesa
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CARTELES DE BIENVENIDA -->
+  <div id="almacen-carteles">
+
+    <!-- CARTEL 1: DATOS DEL PROYECTO -->
+    <div id="cartel-datos" class="cartel-contenedor">
+      <div class="cartel-3d cartel-translucido">
+
+        <button id="cerrar-cartel-datos" class="cartel-cerrar"
+          type="button" aria-label="Cerrar cartel">✕</button>
+
+        <div class="cartel-logos">
+          <div class="cartel-logo">
+            <img src="img/logo-carrera.png"
+              alt="Logo de la carrera"
+              data-archivo="logo-carrera.png" />
+          </div>
+
+          <div class="cartel-logo">
+            <img src="img/logo-institucion.png"
+              alt="Logo de la institución"
+              data-archivo="logo-institucion.png" />
+          </div>
+        </div>
+
+        <span class="cartel-etiqueta">Proyecto de Graficación</span>
+
+        <h2 class="cartel-titulo">
+          Laboratorio Interactivo Cutebot &amp; micro:bit
+        </h2>
+
+        <div class="cartel-datos">
+          <div class="cartel-dato ancho-3">
+            <span class="cartel-dato-etiqueta">Nombre del alumno</span>
+            <span class="cartel-dato-valor">Flor Patricia Miam Kuyoc</span>
+          </div>
+
+          <div class="cartel-dato">
+            <span class="cartel-dato-etiqueta">Asignatura</span>
+            <span class="cartel-dato-valor">Graficación</span>
+          </div>
+
+          <div class="cartel-dato">
+            <span class="cartel-dato-etiqueta">Semestre</span>
+            <span class="cartel-dato-valor">3</span>
+          </div>
+
+          <div class="cartel-dato">
+            <span class="cartel-dato-etiqueta">Grupo</span>
+            <span class="cartel-dato-valor">B</span>
+          </div>
+
+          <div class="cartel-dato ancho-3">
+            <span class="cartel-dato-etiqueta">Carrera</span>
+            <span class="cartel-dato-valor">
+              Ingeniería en Sistemas Computacionales
+            </span>
+          </div>
+
+          <div class="cartel-dato ancho-3">
+            <span class="cartel-dato-etiqueta">Nombre del docente</span>
+            <span class="cartel-dato-valor">
+              MTI. Paloma Gongora Sabido
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARTEL 2: BIENVENIDA -->
+    <div id="cartel-bienvenida" class="cartel-contenedor">
+      <div class="cartel-3d cartel-opaco">
+
+        <button id="cerrar-cartel-bienvenida" class="cartel-cerrar"
+          type="button" aria-label="Cerrar cartel">✕</button>
+
+        <span class="cartel-etiqueta">
+          Bienvenidos al laboratorio
+        </span>
+
+        <h2 class="cartel-titulo">¡Conozcamos el Cutebot!</h2>
+
+        <div class="cartel-foto">
+          <img src="img/cutebot-bienvenida.png"
+            alt="Cutebot"
+            data-archivo="cutebot-bienvenida.png" />
+        </div>
+
+        <p class="cartel-texto">
+          Explora las tres mesas: recorre la ciudad sigue-líneas,
+          desarma el robot pieza por pieza y personaliza sus faros
+          y su matriz micro:bit.
+        </p>
+
+        <button id="btn-comenzar-exploracion" class="cartel-boton"
+          type="button">
+          Comenzar a explorar
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
